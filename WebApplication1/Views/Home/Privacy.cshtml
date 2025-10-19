@@ -1,0 +1,40 @@
+﻿<div style="width: 300px; max-height: 200px;">
+    <label for="fruits">Fruits</label>
+    <select id="fruits" name="fruits" data-placeholder="Select fruits" multiple data-multi-select data-max="5" data-select-all="false" data-width="300px" data-height="50px">
+        <option value="Apple">Apple</option>
+        <option value="Banana">Banana</option>
+        <option value="Blackberry">Blackberry</option>
+        <option value="Blueberry">Blueberry</option>
+        <option value="Cherry">Cherry</option>
+        <option value="Cranberry">Cranberry</option>
+        <option value="Grapes">Grapes</option>
+        <option value="Kiwi">Kiwi</option>
+        <option value="Mango">Mango</option>
+        <option value="Orange">Orange</option>
+        <option value="Peach">Peach</option>
+        <option value="Pear">Pear</option>
+        <option value="Pineapple">Pineapple</option>
+        <option value="Raspberry">Raspberry</option>
+        <option value="Strawberry">Strawberry</option>
+        <option value="Watermelon">Watermelon</option>
+    </select>
+</div>
+
+@section Scripts {
+    <script>
+        console.log('Cokolwiek');
+        $("#fruits").on("click", function () {
+            const root   = document.getElementById('fruits'); // the wrapper now
+            const values = Array.from(
+                root.querySelectorAll('input[type="hidden"][name="cars[]"]')
+            ).map(i => i.value);
+            // If you also want the display text:
+            const items = Array.from(
+                root.querySelectorAll('.multi-select-options .multi-select-option.multi-select-selected')
+            ).map(opt => ({ value: opt.dataset.value, text: opt.querySelector('.multi-select-option-text').textContent }));
+
+            console.log(values, items);
+        }); 
+    </script>
+}
+

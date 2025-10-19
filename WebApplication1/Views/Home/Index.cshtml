@@ -1,0 +1,247 @@
+﻿@* <script src="~/js/jquery-nice-select-1.1.0/js/jquery.js"></script>
+<script src="~/js/jquery-nice-select-1.1.0/js/jquery.nice-select.js"></script> *@
+<style>
+    /* ===== NiceSelect-like theme for Select2 (scoped with .ns) ===== */
+
+    /* Container */
+    .ns.select2-container {
+        width: 100% !important;
+        font-size: 14px;
+    }
+
+    /* SINGLE */
+    .ns .select2-selection--single {
+        height: 42px;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        padding: 0 40px 0 12px;
+        transition: box-shadow .15s,border-color .15s;
+    }
+
+        .ns .select2-selection--single .select2-selection__rendered {
+            line-height: 1;
+            padding: 0;
+        }
+
+        .ns.select2-container--focus .select2-selection--single,
+        .ns .select2-selection--single:focus {
+            outline: 0;
+        }
+
+        /* Arrow -> chevron */
+        .ns .select2-selection--single .select2-selection__arrow {
+            position: absolute;
+            right: 8px;
+            top: 0;
+            bottom: 0;
+            width: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+    .ns .select2-selection__arrow b {
+        border: solid #94a3b8;
+        border-width: 0 2px 2px 0;
+        display: inline-block;
+        padding: 4px;
+        transform: rotate(45deg);
+    }
+
+    .ns.select2-container--open .select2-selection__arrow b {
+        transform: rotate(-135deg);
+    }
+
+    /* Placeholder color */
+    .ns .select2-selection--single .select2-selection__placeholder {
+        color: #9ca3af;
+    }
+
+    /* MULTI */
+    .ns .select2-selection--multiple {
+        min-height: 42px;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        background: #fff;
+        padding: 4px 36px 4px 8px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+    }
+
+    .ns.select2-container--focus .select2-selection--multiple {
+        outline: 0;
+        border-color: #c7d2fe;
+    }
+
+    .ns .select2-selection--multiple .select2-selection__rendered {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 0;
+    }
+
+    .ns .select2-selection__choice {
+        background: #f3f4f6;
+        border: none;
+        border-radius: 8px;
+        padding: 2px 8px;
+        margin: 0;
+        color: #111827;
+    }
+
+    .ns .select2-selection__choice__remove {
+        margin-right: 6px;
+        color: #6b7280;
+    }
+
+    .ns .select2-selection__clear {
+        position: absolute;
+        right: 34px;
+        color: #9ca3af;
+    }
+
+    /* DROPDOWN */
+    .ns .select2-dropdown {
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 8px 24px rgba(0,0,0,.08);
+    }
+
+    .ns .select2-search--dropdown {
+        padding: 8px;
+    }
+
+    .ns .select2-search__field {
+        width: 100%;
+        height: 36px;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        padding: 0 10px;
+        outline: 0;
+    }
+
+    .ns .select2-results__options {
+        max-height: 280px;
+    }
+
+    .ns .select2-results__option {
+        position: relative; /* for the checkbox + arrow */
+        padding: 10px 12px 10px 32px; /* space for square */
+        border-top: 1px solid #f3f4f6;
+        cursor: pointer;
+    }
+
+        .ns .select2-results__option:first-child {
+            border-top: 0;
+        }
+
+        /* White square (always visible) */
+        .ns .select2-results__option[role="option"]::before {
+            content: "";
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 3px;
+            background: #fff;
+        }
+
+        /* Chevron arrow ONLY when selected (inside the square) */
+        .ns .select2-results__option[aria-selected="true"]::after {
+            content: "";
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-60%) rotate(-45deg);
+            width: 7px;
+            height: 7px;
+            border-right: 2px solid #111;
+            border-bottom: 2px solid #111;
+        }
+
+    /* Keep square white on hover for UNselected options (no fill on hover) */
+    .ns .select2-results__option--highlighted:not([aria-selected="true"])::before {
+        background: #fff !important;
+        border-color: #cbd5e1 !important;
+        box-shadow: none !important;
+    }
+
+    /* No gray/blue bg for selected rows (clicked items), even on hover/focus) */
+    .ns .select2-results__option[aria-selected="true"],
+    .ns .select2-results__option--selected,
+    .ns .select2-results__option--highlighted[aria-selected="true"] {
+        background-color: transparent !important;
+        color: inherit !important;
+    }
+
+    /* Optional: subtle hover for UNselected rows; remove if you want zero hover */
+    .ns .select2-results__option--highlighted:not([aria-selected="true"]) {
+        background-color: #f3f4f6 !important;
+        color: #111827 !important;
+    }
+
+</style>
+
+
+@* <select>
+    <option data-display="Select">Nothing</option>
+    <option value="1">Some option</option>
+    <option value="2">Another option</option>
+    <option value="3" disabled>A disabled option</option>
+    <option value="4">Potato</option>
+</select> *@
+
+@* 
+<div class="d-flex flex-column col-12 col-sm-6 col-md-4 mt-2 mt-xl-3">
+    <div>Napięcie [V]</div>
+
+    @Html.ListBoxFor(              
+            m => m.,
+            Model.VoltagesValues,
+            new { @class = "select2", id = "VoltageId" }
+            )
+
+    @Html.HiddenFor(m => m.VoltageCritNr)
+</div> *@
+
+@* <select id="myMulti" name="MyValues" class="select2" multiple style="width: 100px">
+    <option value="1">Some option</option>
+    <option value="2">Another option</option>
+    <option value="3">A disabled option</option>
+    <option value="4">Potato</option>
+</select> *@
+
+<label for="myMulti" style="display:block; margin-bottom:6px;">Napięcie [V]</label>
+<select id="myMulti" name="MyValues" class="select2" multiple>
+    <option value="12">12V</option>
+    <option value="24">24V</option>
+    <option value="36">36V</option>
+    <option value="48">48V</option>
+    <option value="60">60V</option>
+</select>
+
+@section Scripts {
+    <script>
+        $(function () {
+          $("#myMulti").select2({
+            placeholder: "wybierz",
+            allowClear: true,
+            closeOnSelect: false,
+            width: "100%",
+            containerCssClass: "ns",   // << our theme class
+            dropdownCssClass:  "ns"    // << our theme class
+          });
+        });
+    </script>
+}
+
+
